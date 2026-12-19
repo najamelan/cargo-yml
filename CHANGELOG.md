@@ -3,7 +3,12 @@
 
 ## [Unreleased]
 
-[Unreleased]: https://github.com/najamelan/cargo-yml/commits/dev
+[Unreleased]: https://github.com/najamelan/cargo-yml/compare/0.1.0...dev
+
+
+## [0.1.0] - 2026-12-19
+
+[0.1.0]: https://github.com/najamelan/cargo-yml/tree/0.1.0
 
 ### Added
 
