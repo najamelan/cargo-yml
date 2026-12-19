@@ -20,8 +20,8 @@ package:
 
 dependencies:
 
-  futures : { version: ^0.3, features: [ executor ], optional: true }
-  serde   : ^1
+  futures : { version: 0.3, features: [ executor ], optional: true }
+  serde   : 1
 ```
 
 and cargo reads this:
@@ -36,8 +36,8 @@ edition = "2024"
 rust-version = "1.85"
 
 [dependencies]
-futures = { version = "^0.3", features = ["executor"], optional = true }
-serde = "^1"
+futures = { version = "0.3", features = ["executor"], optional = true }
+serde = "1"
 ```
 
 It replaces [cargo-yaml](https://crates.io/crates/cargo-yaml), which is unmaintained since 2016.
@@ -116,7 +116,7 @@ Anchors and aliases (`&name`, `*name`), tags (`!!str`) and several documents in 
 
 Cargo.toml follows the layout of Cargo.yml, so it looks like what a person would write:
 
-- a mapping on one line, `{ … }`, becomes an inline table: `serde = { version = "^1", features = ["derive"] }`;
+- a mapping on one line, `{ … }`, becomes an inline table: `serde = { version = "1", features = ["derive"] }`;
 - an indented mapping becomes a `[section]`. One that only holds sections gets no header of its own:
   `package: metadata: docs: rs:` gives `[package.metadata.docs.rs]`;
 - a list on one line, `[ … ]`, stays on one line; a list with `- item` lines gets an item per line;

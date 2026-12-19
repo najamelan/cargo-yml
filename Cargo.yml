@@ -35,21 +35,21 @@ package:
   keywords      : [ cargo, yaml, manifest, subcommand ]
   categories    : [ development-tools::cargo-plugins ]
   license       : Unlicense
-  edition       : '2024'
-  rust-version  : '1.85'
+  edition       : 2024
+  rust-version  : 1.85
   exclude       : [ tests, ci, .github, DESIGN.md, CONTRIBUTING.md ]
 
 
 dependencies:
 
-  glob          : ^0.3
-  saphyr-parser : ^0.4
-  similar       : ^3
-  toml          : ^1
-  toml_edit     : ^0.25
+  glob          : 0.3
+  saphyr-parser : 0.4
+  similar       : 3
+  toml          : 1
+  toml_edit     : 0.25
 
 
 dev-dependencies:
 
-  pretty_assertions : ^1
-  tempfile          : ^3
+  pretty_assertions : 1
+  tempfile          : 3

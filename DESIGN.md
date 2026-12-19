@@ -222,7 +222,7 @@ Build a `toml_edit::DocumentMut` and print it.
 
 - Order: the order of `Cargo.yml`.
 - Layout follows the layout of `Cargo.yml`:
-  - flow mapping `{ … }` → inline table: `futures-util = { version = "^0.3", features = ["channel"] }`
+  - flow mapping `{ … }` → inline table: `futures-util = { version = "0.3", features = ["channel"] }`
   - block mapping → a `[section]` (dotted header when it has only sub-tables:
     `[package.metadata.docs.rs]`, not three headers)
   - flow list `[ … ]` → array on one line, block list (`- …`) → array, one item per line
