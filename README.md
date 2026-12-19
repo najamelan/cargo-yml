@@ -88,16 +88,16 @@ be strings, but not all: `opt-level = "3"` is an error, it must be `3`.
 cargo-yml knows what type cargo expects at each key of the manifest, and reads an unquoted value as that
 type:
 
-| Cargo.yml               | Cargo.toml              |
-|-------------------------|-------------------------|
-| `version: 0.8`          | `version = "0.8"`       |
+| Cargo.yml               | Cargo.toml                                         |
+|-------------------------|----------------------------------------------------|
+| `version: 0.8`          | `version = "0.8"`                                  |
 | `rust-version: 1.80`    | `rust-version = "1.80"` (YAML would make it `1.8`) |
-| `edition: 2024`         | `edition = "2024"`      |
-| `rev: 0123456`          | `rev = "0123456"`       |
-| `opt-level: 3`          | `opt-level = 3`         |
-| `opt-level: s`          | `opt-level = "s"`       |
-| `lto: off`              | `lto = "off"`           |
-| `optional: true`        | `optional = true`       |
+| `edition: 2024`         | `edition = "2024"`                                 |
+| `rev: 0123456`          | `rev = "0123456"`                                  |
+| `opt-level: 3`          | `opt-level = 3`                                    |
+| `opt-level: s`          | `opt-level = "s"`                                  |
+| `lto: off`              | `lto = "off"`                                      |
+| `optional: true`        | `optional = true`                                  |
 
 - A quoted value (`'3'`, `"3"`) is always a string.
 - Under `package.metadata`, `workspace.metadata` and keys cargo-yml doesn't know, values are read the YAML
@@ -147,11 +147,12 @@ command. So put a small `cargo` wrapper earlier in your `PATH` than the real one
 
 ```bash
 #!/bin/sh
-if command -v cargo-yml > /dev/null; then cargo-yml --quiet || exit $?; fi
+if command -v cargo-yml > /dev/null; then cargo-yml || exit $?; fi
 exec /usr/bin/cargo "$@"
 ```
 
-It stops when cargo-yml fails, instead of letting cargo carry on with an outdated Cargo.toml. Without
+It prints a line for each Cargo.toml it regenerates, and nothing when they are all up to date. It stops
+when cargo-yml fails, instead of letting cargo carry on with an outdated Cargo.toml. Without
 cargo-yml installed it just runs cargo, so `cargo install cargo-yml` still works on a new machine.
 
 Tools that read Cargo.toml themselves before calling cargo, like `wasm-pack`, need the same first line in
