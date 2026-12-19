@@ -1,0 +1,57 @@
+name: ci
+on  : [push, pull_request]
+
+jobs:
+
+  linux-stable:
+
+    name: Linux Rust Stable
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Install latest stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+
+      - name: Checkout crate
+        uses: actions/checkout@v7
+
+
+      - name: Run clippy
+        run : bash ci/clippy.bash
+
+
+      - name: Build documentation
+        run : bash ci/doc.bash
+
+
+      - name: Run tests
+        run : bash ci/test.bash
+
+
+      # Cargo.toml is committed and must match Cargo.yml.
+      #
+      - name: Check Cargo.toml
+        run : cargo run -q -- yml check
+
+
+  linux-msrv:
+
+    name: Linux Rust 1.85
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Install Rust 1.85
+        uses: dtolnay/rust-toolchain@1.85
+
+
+      - name: Checkout crate
+        uses: actions/checkout@v7
+
+
+      - name: Build
+        run : cargo build
